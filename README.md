@@ -263,11 +263,7 @@ investigate and fix yourself.
 6. **No `requirements.txt`.** The Python packages are only listed in
    the "fresh copy" note above. Run `pip freeze > requirements.txt` in
    `backend/` so others can rebuild the environment.
-7. **Files in Git that shouldn't be.** `db.sqlite3` and some
-   `__pycache__/*.pyc` files were committed before `.gitignore`
-   excluded them. They show up as "modified" all the time.
-   `git rm --cached <file>` stops tracking them.
-8. **Leftover starter file.** `src/components/HelloWorld.vue` from the
+7. **Leftover starter file.** `src/components/HelloWorld.vue` from the
    Vite template isn't used anymore.
 
 ---
@@ -280,3 +276,11 @@ investigate and fix yourself.
 * Vue Router: <https://router.vuejs.org/guide/>
 * Vite server proxy: <https://vite.dev/config/server-options#server-proxy>
 * WhiteNoise with Django: <https://whitenoise.readthedocs.io/en/stable/django.html>
+
+---
+
+## License
+
+This project is released under the [MIT License](LICENSE). You may use,
+copy, change and share it, including `prompt.txt`, as long as you keep
+the copyright notice.

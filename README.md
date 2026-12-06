@@ -16,13 +16,60 @@ code for you.
 
 ---
 
+## How to use this repository
+
+This repository has two parts: **the prompt** and **one example
+solution**. The prompt is the lesson. The code shows where the prompt
+can lead.
+
+1. **Read [`prompt.txt`](prompt.txt)** to see what you're going to build
+   and how the prompt tells the assistant to teach you.
+2. **Work through the prompt yourself** with an AI coding assistant, in a
+   **new, empty folder**, not inside your copy of this repository. Paste
+   in the prompt and follow it one step at a time.
+3. **Compare your project with this one** when you're done, or whenever
+   you're stuck.
+
+Your code will **not** match this code line for line, and that's
+expected. AI assistants answer differently each time, so this is *one
+possible solution*, not the answer key. The interesting questions are
+where the two projects differ and why. This example doesn't fully meet
+the prompt either: see [Known issues](#known-issues-and-things-to-notice).
+
+### Tested with
+
+| Tool | Version |
+|------|---------|
+| Python | 3.13 |
+| Node.js | 24 |
+| Django | 6.1 |
+| Django REST Framework | 3.18 |
+| WhiteNoise | 6.12 |
+| Vue | 3.5 |
+| Vue Router | 4.6 |
+| Vite | 8.4 |
+
+The exact Python package versions are in
+[`backend/requirements.txt`](backend/requirements.txt) and the exact
+JavaScript package versions are in `frontend/package-lock.json`. The
+prompt asks for "current" versions, so if you follow it later you may
+get newer ones. Expect small differences.
+
+> **For learning only.** This code was written with an AI coding
+> assistant as a teaching example. It runs with development settings and
+> has no login or permissions, so don't put it on the internet as it is.
+
+---
+
 ## What's inside
 
 ```
 sample-django-with-vue/
 ├── prompt.txt               # The instructions used to build this project
+├── LICENSE                  # MIT License
 ├── backend/                 # Django project
 │   ├── manage.py
+│   ├── requirements.txt     # Python packages, with exact versions
 │   ├── config/              # Project settings, root URLs, the view that serves Vue
 │   │   ├── settings.py
 │   │   ├── urls.py
@@ -107,6 +154,34 @@ into a new tab, and Vue Router still shows the right page.
 
 ## Running the app
 
+### First-time setup (after you clone)
+
+A fresh copy has no Python virtual environment, no `node_modules/`, no
+database and no built frontend. Those are created on your machine and
+kept out of Git. Run these once, starting in the project folder:
+
+```bash
+cd backend
+python3 -m venv .venv                # create the virtual environment
+source .venv/bin/activate            # turn it on
+pip install -r requirements.txt      # install Django, DRF and WhiteNoise
+python manage.py migrate             # create db.sqlite3 and its tables
+cd ../frontend
+npm install                          # install Vue, Vue Router and Vite
+npm run build                        # build the frontend into frontend/dist/
+cd ..
+```
+
+Build the frontend **before** you start Django. Until `frontend/dist/`
+exists, Django prints a `staticfiles.W004` warning, and opening the app
+on port 8000 fails because Vue's `index.html` isn't there yet. The API
+under `/api/` works either way.
+
+The new database starts empty. Add a few events from the app or from
+`/api/events/`.
+
+### Every time
+
 You need two terminals. Run all commands from the project folder.
 
 ### 1. Backend (Django)
@@ -120,9 +195,6 @@ python manage.py runserver 0.0.0.0:8000
 
 Check it: open `/api/events/` on port 8000 in the Preview tab. You should
 see DRF's browsable API page with the events as JSON.
-
-> If you start from a fresh copy, create the environment first:
-> `python3 -m venv .venv && source .venv/bin/activate && pip install django djangorestframework whitenoise`
 
 ### 2a. Frontend in development mode (Vite)
 
@@ -260,10 +332,7 @@ investigate and fix yourself.
 5. **Middleware order.** The WhiteNoise docs say
    `WhiteNoiseMiddleware` should come right after `SecurityMiddleware`.
    Here it's last.
-6. **No `requirements.txt`.** The Python packages are only listed in
-   the "fresh copy" note above. Run `pip freeze > requirements.txt` in
-   `backend/` so others can rebuild the environment.
-7. **Leftover starter file.** `src/components/HelloWorld.vue` from the
+6. **Leftover starter file.** `src/components/HelloWorld.vue` from the
    Vite template isn't used anymore.
 
 ---

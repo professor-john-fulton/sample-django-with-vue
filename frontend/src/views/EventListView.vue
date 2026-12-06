@@ -6,6 +6,9 @@ const loading = ref(true)
 const error = ref(null)
 
 async function fetchEvents() {
+  loading.value = true
+  error.value = null
+
   try {
     const response = await fetch('/api/events/')
 
@@ -14,8 +17,11 @@ async function fetchEvents() {
     }
 
     events.value = await response.json()
+
   } catch (err) {
     error.value = err.message
+    events.value = []
+
   } finally {
     loading.value = false
   }
@@ -30,9 +36,13 @@ onMounted(fetchEvents)
 
     <p v-if="loading">Loading events...</p>
 
-    <p v-else-if="error">
-      Error loading events: {{ error }}
-    </p>
+    <div v-else-if="error">
+      <p>Error loading events: {{ error }}</p>
+
+      <button type="button" @click="fetchEvents">
+        Try Again
+      </button>
+    </div>
 
     <p v-else-if="events.length === 0">
       No events found.
